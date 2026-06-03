@@ -1,0 +1,53 @@
+# Log forwarding configuration for centralized sinks.
+# Structured JSON logs (one object per line) are emitted by StructuredJsonTree.
+# Wire your collector to stdout or a log file and apply one of the pipelines below.
+
+version: "1"
+
+sources:
+  android_app_stdout:
+    type: stdout
+    format: json
+    description: Timber StructuredJsonTree output from the Android process
+
+pipelines:
+  google_cloud_logging:
+    description: Forward JSON logs to Google Cloud Logging via Fluent Bit
+    collector: fluent-bit
+    match: android_app_stdout
+    output:
+      plugin: stackdriver
+      config:
+        resource: gcp_k8s_container
+        labels:
+          app: com.example.app
+          log_type: structured
+
+  datadog:
+    description: Forward JSON logs to Datadog Logs
+    collector: fluent-bit
+    match: android_app_stdout
+    output:
+      plugin: datadog
+      config:
+        host: http-intake.logs.datadoghq.com
+        tls: on
+        dd_source: android
+        dd_service: com.example.app
+        dd_tags: env:production
+
+  elk:
+    description: Ship JSON logs to Elasticsearch via Filebeat
+    collector: filebeat
+    match: android_app_stdout
+    output:
+      plugin: elasticsearch
+      config:
+        hosts: ["${ELASTICSEARCH_HOST:localhost:9200}"]
+        index: android-logs-%{+yyyy.MM.dd}
+        pipeline: android-json-parse
+
+redaction:
+  enforced_in_app: true
+  module: com.example.app.logging.PiiRedactor
+  note: Server-side pipelines should apply additional scrubbing for defense in depth
