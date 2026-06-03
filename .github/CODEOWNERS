@@ -1,0 +1,10 @@
+# Code ownership map for review routing (GitHub CODEOWNERS).
+# Update @org/team or @user handles to match real teleportai org teams.
+# This file does NOT grant repository access—see docs/github-governance.md.
+
+# Default owners for all paths (use @org/team or @user — must exist on GitHub)
+* @teleportai/android-maintainers
+
+# Android application sources (adjust when app modules exist)
+# /app/ @teleportai/android-maintainers
+# /gradle/ @teleportai/android-maintainers
