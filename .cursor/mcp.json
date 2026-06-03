@@ -1,0 +1,12 @@
+// MCP server configuration for Cursor.
+// Docs: https://docs.cursor.com/context/model-context-protocol
+// Example (uncomment and customize):
+// "mcpServers": {
+//   "my-tool": {
+//     "command": "npx",
+//     "args": ["-y", "package-name"]
+//   }
+// }
+{
+  "mcpServers": {}
+}
