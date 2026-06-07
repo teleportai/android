@@ -1,0 +1,37 @@
+---
+description: Kotlin, Gradle, and Android conventions for this project
+globs: "**/*.{kt,kts,gradle,xml}"
+alwaysApply: false
+---
+
+# Android Project Rules
+
+## Kotlin
+
+- Prefer Kotlin over Java for new code; use idiomatic Kotlin (data classes, sealed types, extension functions, coroutines).
+- Keep functions small and focused; avoid god classes and deep inheritance.
+- Use `suspend` functions and structured concurrency for async work; avoid blocking the main thread.
+- Name types and members in camelCase; constants in SCREAMING_SNAKE_CASE.
+- Prefer immutable state (`val`, `List`, `Map`) unless mutation is required.
+
+## Gradle
+
+- Use Kotlin DSL (`build.gradle.kts`, `settings.gradle.kts`) for new or touched build files.
+- Declare dependencies in the module `build.gradle.kts`; avoid duplicating versions—use a version catalog or root `ext` block when present.
+- Do not commit generated artifacts: `build/`, `.gradle/`, `local.properties`, keystores (`*.jks`), or `google-services.json`.
+- Prefer `implementation` over `api` unless types must leak to consumers.
+
+## Android Structure
+
+- Follow standard layout: `app/src/main/java|kotlin/`, `res/`, `AndroidManifest.xml`.
+- Keep UI logic in Activities/Fragments/Composables; move business logic into ViewModels or use cases.
+- Resource names: lowercase with underscores (`activity_main`, `ic_launcher`).
+
+## Agent Constraints
+
+- Make minimal, targeted diffs; do not refactor unrelated code.
+- Do not add dependencies or Gradle plugins without a clear need.
+- Never commit secrets, API keys, keystores, or machine-specific paths.
+- Do not create git commits or push unless explicitly requested.
+- Match existing naming, package structure, and formatting in touched files.
+- Run or suggest `./gradlew :app:assembleDebug` (or project-equivalent) after substantive build changes when feasible.
